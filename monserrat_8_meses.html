@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monserrat ❤️</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    background: radial-gradient(circle at top, #111 0%, #000 60%);
+    overflow:hidden;
+    font-family: Arial, sans-serif;
+    color:white;
+    text-align:center;
+}
+
+h1{
+    margin-top:20vh;
+    font-size:3em;
+    text-shadow:0 0 15px #ff4da6;
+}
+
+p{
+    font-size:1.4em;
+}
+
+#contador{
+    font-size:1.3em;
+    margin-top:20px;
+    color:#ff99cc;
+}
+
+/* Corazones */
+.heart{
+    position:absolute;
+    width:20px;
+    height:20px;
+    background:#ff3366;
+    transform:rotate(45deg);
+    animation: float 6s linear infinite;
+}
+
+.heart::before,
+.heart::after{
+    content:"";
+    position:absolute;
+    width:20px;
+    height:20px;
+    background:#ff3366;
+    border-radius:50%;
+}
+
+.heart::before{
+    top:-10px;
+    left:0;
+}
+
+.heart::after{
+    left:-10px;
+    top:0;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(100vh) rotate(45deg);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-10vh) rotate(45deg);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Amor de mi vida  ❤️</h1>
+<p> Celebramos 8 meses juntos ✨<br>
+Eres mi lugar favorito en el mundo 💕</p>
+
+<div id="contador"></div>
+
+<br>
+<audio id="musica"  >
+    <source src="La Alianza Nortena - Solo Junto A Ti  (Video Oficial).mp3" type="audio/mpeg">
+    Tu navegador no soporta audio HTML5
+</audio>
+
+<button onclick="document.getElementById('musica').play()">
+💖 Toca aqui mi amorcito 💖
+</button>
+
+
+<script>
+/* ===== CONTADOR ===== */
+/* CAMBIA ESTA FECHA POR EL DÍA QUE EMPEZARON */
+const fechaInicio = new Date("2025-06-15T00:00:00").getTime();
+
+function actualizarContador(){
+    const ahora = new Date().getTime();
+    const diferencia = ahora - fechaInicio;
+
+    const dias = Math.floor(diferencia / (1000*60*60*24));
+    const horas = Math.floor((diferencia % (1000*60*60*24)) / (1000*60*60));
+    const minutos = Math.floor((diferencia % (1000*60*60)) / (1000*60));
+    const segundos = Math.floor((diferencia % (1000*60)) / 1000);
+
+    document.getElementById("contador").innerHTML =
+        `Llevamos juntos: ${dias} días, ${horas} horas, ${minutos} minutos y ${segundos} segundos 💖`;
+}
+
+setInterval(actualizarContador, 1000);
+
+/* ===== CORAZONES ===== */
+function crearCorazon(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.animationDuration = (Math.random()*3 + 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },6000);
+}
+
+setInterval(crearCorazon,300);
+</script>
+
+</body>
+</html>
